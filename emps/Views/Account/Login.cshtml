@@ -1,0 +1,120 @@
+﻿@model Emps.Models.LoginViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - Doodle World</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+
+        /* -----------------------------
+           PROFESSIONAL DARK THEME
+           ----------------------------- */
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #e2e8f0;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            width: 420px;
+            padding: 40px;
+            border-radius: 16px;
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            border-radius: 10px;
+            height: 48px;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-control:focus {
+            background-color: rgba(15, 23, 42, 0.9);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+            color: white;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .footer-text {
+            margin-top: 22px;
+            text-align: center;
+            color: #64748b;
+            font-size: .85rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <h2 class="login-title">Sign In</h2>
+        <p class="login-subtitle">Welcome back! Please login to continue.</p>
+
+        <form asp-action="Login" method="post">
+
+            <div class="mb-4">
+                <input asp-for="Email" class="form-control" placeholder="Username" />
+            </div>
+
+            <div class="mb-4">
+                <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">Sign in</button>
+        </form>
+
+        <div class="footer-text">
+            © @DateTime.Now.Year Doodle World. All rights reserved.
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+﻿@model emps.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Employee</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="EmpId" />
+            <div class="form-group">
+                <label asp-for="EmpFirstName" class="control-label"></label>
+                <input asp-for="EmpFirstName" class="form-control" />
+                <span asp-validation-for="EmpFirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpLastName" class="control-label"></label>
+                <input asp-for="EmpLastName" class="form-control" />
+                <span asp-validation-for="EmpLastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpDateOfBirth" class="control-label"></label>
+                <input asp-for="EmpDateOfBirth" class="form-control" />
+                <span asp-validation-for="EmpDateOfBirth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpDateOfJoining" class="control-label"></label>
+                <input asp-for="EmpDateOfJoining" class="form-control" />
+                <span asp-validation-for="EmpDateOfJoining" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpDeptId" class="control-label"></label>
+                <select asp-for="EmpDeptId" class="form-control" asp-items="ViewBag.EmpDeptId"></select>
+                <span asp-validation-for="EmpDeptId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpGrade" class="control-label"></label>
+                <select asp-for="EmpGrade" class="form-control" asp-items="ViewBag.EmpGrade"></select>
+                <span asp-validation-for="EmpGrade" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpDesignation" class="control-label"></label>
+                <input asp-for="EmpDesignation" class="form-control" />
+                <span asp-validation-for="EmpDesignation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpBasic" class="control-label"></label>
+                <input asp-for="EmpBasic" class="form-control" />
+                <span asp-validation-for="EmpBasic" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpGender" class="control-label"></label>
+                <input asp-for="EmpGender" class="form-control" />
+                <span asp-validation-for="EmpGender" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpMaritalStatus" class="control-label"></label>
+                <input asp-for="EmpMaritalStatus" class="form-control" />
+                <span asp-validation-for="EmpMaritalStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpHomeAddress" class="control-label"></label>
+                <input asp-for="EmpHomeAddress" class="form-control" />
+                <span asp-validation-for="EmpHomeAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmpContactNum" class="control-label"></label>
+                <input asp-for="EmpContactNum" class="form-control" />
+                <span asp-validation-for="EmpContactNum" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
